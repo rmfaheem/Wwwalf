@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Wwwalf
+GenericName=Event Log Viewer
+Comment=What's Wrong With A Log File? — view Windows .evtx event logs
+Exec=wwwalf %f
+Icon=wwwalf
+Categories=Utility;System;
+Terminal=false
+MimeType=application/x-ms-evtx;
+Keywords=evtx;event log;windows;forensics;

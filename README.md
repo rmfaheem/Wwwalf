@@ -1,4 +1,6 @@
-# evtx-viewer
+# Wwwalf
+
+**Wwwalf** — *What's Wrong With A Log File?*
 
 A native (non-web) desktop GUI for browsing Windows Event Log (`.evtx`) files on
 Linux. Built with [PySide6](https://doc.qt.io/qtforpython/) and the Rust-backed
@@ -25,6 +27,9 @@ browser or web server involved.
   - time range (From / To)
 - Level color-coding (Error/Warning/Critical rows are tinted).
 - Click column headers to sort (time and IDs sort numerically/chronologically).
+- **Hover tooltip** — a compact summary of an event's fields appears on row hover.
+- A busy progress bar during parsing and a wait cursor during filter/sort, for
+  clear feedback on longer operations.
 
 ## Requirements
 
@@ -35,8 +40,8 @@ browser or web server involved.
 
 ```bash
 uv sync
-uv run evtx-viewer            # then File → Open…
-uv run evtx-viewer path/to/log.evtx   # or open a file directly
+uv run wwwalf            # then File → Open…
+uv run wwwalf path/to/log.evtx   # or open a file directly
 ```
 
 ## Tests
@@ -56,7 +61,7 @@ uv run pytest
 ## Project layout
 
 ```
-src/evtx_viewer/
+src/wwwalf/
   parser.py       # .evtx -> EventRecord  (Qt-free, unit-tested; swappable backend)
   models.py       # QAbstractTableModel backed by an in-memory SQLite index
   worker.py       # threaded batch parser

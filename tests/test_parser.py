@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from evtx_viewer.parser import record_from_xml, level_name
+from wwwalf.parser import record_from_xml, level_name
 
 NAMED = """<Event xmlns="http://schemas.microsoft.com/win/2004/08/events/event">
 <System>

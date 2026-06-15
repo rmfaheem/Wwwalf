@@ -14,7 +14,9 @@ from datetime import datetime
 
 from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt
 from PySide6.QtGui import QColor
+from PySide6.QtWidgets import QApplication
 
+from .detail import record_tooltip_html
 from .parser import EventRecord
 
 # (header, EventRecord attribute) per column; order defines column order.
@@ -200,9 +202,15 @@ class EventLogModel(QAbstractTableModel):
         else:
             sql += " ORDER BY id ASC"
 
-        self.beginResetModel()
-        self._ids = [row[0] for row in self._db.execute(sql, params)]
-        self.endResetModel()
+        # Filtering/sorting is fast but synchronous; show a busy cursor so the
+        # operation reads as deliberate feedback rather than a momentary stall.
+        QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+        try:
+            self.beginResetModel()
+            self._ids = [row[0] for row in self._db.execute(sql, params)]
+            self.endResetModel()
+        finally:
+            QApplication.restoreOverrideCursor()
 
     # --- filter setters ---------------------------------------------------
     def set_text(self, text: str) -> None:
@@ -267,6 +275,8 @@ class EventLogModel(QAbstractTableModel):
             return "" if value is None else str(value)
         if role == Qt.ItemDataRole.BackgroundRole:
             return _LEVEL_COLORS.get(rec.level_label)
+        if role == Qt.ItemDataRole.ToolTipRole:
+            return record_tooltip_html(rec)
         return None
 
     def sort(self, column: int, order=Qt.SortOrder.AscendingOrder) -> None:

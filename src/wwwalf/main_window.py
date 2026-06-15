@@ -17,6 +17,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMainWindow,
     QMessageBox,
+    QProgressBar,
     QSplitter,
     QTableView,
     QVBoxLayout,
@@ -36,7 +37,7 @@ _ALL = "(All)"
 class MainWindow(QMainWindow):
     def __init__(self) -> None:
         super().__init__()
-        self.setWindowTitle("EVTX Viewer")
+        self.setWindowTitle("Wwwalf")
         self.resize(1100, 720)
 
         self._thread: QThread | None = None
@@ -159,6 +160,15 @@ class MainWindow(QMainWindow):
         self._status = QLabel("No file loaded.")
         self.statusBar().addWidget(self._status)
 
+        # Indeterminate busy bar shown only while parsing (the total record
+        # count is not known up front, so the bar animates rather than fills).
+        self._progress = QProgressBar()
+        self._progress.setRange(0, 0)
+        self._progress.setMaximumWidth(160)
+        self._progress.setTextVisible(False)
+        self._progress.hide()
+        self.statusBar().addPermanentWidget(self._progress)
+
     # --- file loading -----------------------------------------------------
     def open_file(self) -> None:
         path, _ = QFileDialog.getOpenFileName(
@@ -177,8 +187,9 @@ class MainWindow(QMainWindow):
         self._provider.addItem(_ALL)
         self._provider.blockSignals(False)
         self._total = 0
-        self.setWindowTitle(f"EVTX Viewer — {path}")
+        self.setWindowTitle(f"Wwwalf — {path}")
         self._status.setText("Parsing…")
+        self._progress.show()
 
         self._thread = QThread(self)
         self._worker = ParseWorker(path)
@@ -212,6 +223,7 @@ class MainWindow(QMainWindow):
 
     def _on_finished(self, total: int) -> None:
         self._total = total
+        self._progress.hide()
         self._model.finalize()
         self._refresh_provider_combo()
         self._init_time_range()
@@ -225,6 +237,7 @@ class MainWindow(QMainWindow):
             self._table.selectRow(0)
 
     def _on_error(self, message: str) -> None:
+        self._progress.hide()
         if self._thread is not None:
             self._thread.quit()
             self._thread.wait()

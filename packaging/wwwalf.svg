@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b5b84"/>
+      <stop offset="1" stop-color="#1b3a57"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#bg)"/>
+  <!-- stylised log lines -->
+  <g fill="#cfe3f2">
+    <rect x="56" y="70" width="120" height="14" rx="7"/>
+    <rect x="56" y="104" width="144" height="14" rx="7"/>
+    <rect x="56" y="138" width="96" height="14" rx="7"/>
+    <rect x="56" y="172" width="128" height="14" rx="7"/>
+  </g>
+  <!-- warning glyph -->
+  <g transform="translate(176,150)">
+    <path d="M0 -34 L40 36 L-40 36 Z" fill="#f2b134" stroke="#1b3a57" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="-6" y="-12" width="12" height="28" rx="6" fill="#1b3a57"/>
+    <circle cx="0" cy="26" r="7" fill="#1b3a57"/>
+  </g>
+</svg>

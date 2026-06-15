@@ -7,16 +7,17 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from datetime import datetime
 
 import pytest
-from PySide6.QtCore import Qt, QCoreApplication
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication
 
-from evtx_viewer.models import EventLogModel
-from evtx_viewer.parser import EventRecord
+from wwwalf.models import EventLogModel
+from wwwalf.parser import EventRecord
 
 
 @pytest.fixture(scope="module")
 def app():
-    # A QCoreApplication is required for QObject-based models.
-    return QCoreApplication.instance() or QCoreApplication([])
+    # A (GUI) QApplication is required: the model toggles an override cursor.
+    return QApplication.instance() or QApplication([])
 
 
 def _rec(rid, eid, level, provider, dt):
